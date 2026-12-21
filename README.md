@@ -42,7 +42,7 @@ with multilingual support and evasion detection.**
 
 ## 📖 Description
 
-`BadWords` cleans up user-generated content. Unlike plain keyword matching it normalizes text first — NFKC, case folding, confusable characters, homoglyphs and cyrillic/latin transliteration — and then looks the result up in a dictionary of 20368 entries across 26 languages (17182 of them distinct), with optional fuzzy, phrase and substring matching on top.
+`BadWords` cleans up user-generated content. Unlike plain keyword matching it normalizes text first — NFKC, case folding, confusable characters, homoglyphs and cyrillic/latin transliteration — and then looks the result up in a dictionary of 20356 entries across 26 languages (17170 of them distinct), with optional fuzzy, phrase and substring matching on top.
 
 **Architecture:** the engine is Rust. Python gets it through PyO3 with the GIL released around every call, JavaScript through WebAssembly, and Rust projects can depend on the core directly. All three share one set of word lists and one language registry.
 
@@ -439,7 +439,7 @@ Requires Rust 1.88 (`ort`'s own minimum); `badwords-core` still builds on 1.78.
 | `ko` | Korean | 341 | `fi` | Finnish | 303 |
 | `fr` | French | 295 | `ja` | Japanese | 290 |
 | `hu` | Hungarian | 286 | `pt` | Portuguese | 271 |
-| `de` | German | 248 | `ar` | Arabic | 38 |
+| `de` | German | 248 | `ar` | Arabic | 26 |
 
 ```python
 p.available_languages()   # every language that could be loaded

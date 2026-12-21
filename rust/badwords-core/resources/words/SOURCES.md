@@ -8,7 +8,7 @@ repository root for the notices themselves.
 |--------|---------|----------|
 | Project curation | MIT (this repository) | `en`, `es_419`, `pt_br`, and the bulk of `pl`, `ru`, `uk`, `tr`, `el` |
 | [List of Dirty, Naughty, Obscene and Otherwise Bad Words][ldnoobw] | CC BY 4.0 | `ar`, `cs`, `da`, `de`, `en`, `es`, `fi`, `fr`, `hu`, `it`, `ja`, `ko`, `nl`, `no`, `pl`, `pt`, `ru`, `sv`, `th`, `tr` |
-| [washyourmouthoutwithsoap][wymows] | MIT | every language above, plus `el`, `id`, `ro`, `uk` |
+| [washyourmouthoutwithsoap][wymows] | MIT | every language above except `ar`, plus `el`, `id`, `ro`, `uk` |
 
 [ldnoobw]: https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
 [wymows]: https://github.com/thisandagain/washyourmouthoutwithsoap

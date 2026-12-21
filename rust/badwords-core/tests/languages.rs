@@ -169,7 +169,7 @@ fn arabic() -> ProfanityFilter {
 #[test]
 fn arabic_spelling_variants_match_the_same_entry() {
     let f = arabic();
-    for spelling in ["شرموطه", "خنثى", "إغتصاب", "أغتصاب", "آغتصاب"] {
+    for spelling in ["شرموطه", "خنثى", "إحتلام", "أحتلام", "آحتلام"] {
         assert!(
             f.is_profane(spelling, Options::new()),
             "{spelling} was missed"
