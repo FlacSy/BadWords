@@ -151,11 +151,43 @@ fn language_codes_cannot_traverse_paths() {
 fn every_shipped_language_loads_and_matches_its_own_words() {
     let f = filter();
     let codes: Vec<String> = f.available_languages().to_vec();
-    assert_eq!(codes.len(), 25);
+    assert_eq!(codes.len(), 26);
 
     for code in codes {
         let mut one = filter();
         one.load_languages(&[&code]).unwrap();
         assert!(one.word_count() > 0, "{code} loaded no words");
     }
+}
+
+fn arabic() -> ProfanityFilter {
+    let mut f = filter();
+    f.load_languages(&["ar"]).unwrap();
+    f
+}
+
+#[test]
+fn arabic_spelling_variants_match_the_same_entry() {
+    let f = arabic();
+    for spelling in ["شرموطه", "خنثى", "إغتصاب", "أغتصاب", "آغتصاب"] {
+        assert!(
+            f.is_profane(spelling, Options::new()),
+            "{spelling} was missed"
+        );
+    }
+}
+
+#[test]
+fn arabic_diacritics_and_tatweel_do_not_hide_a_word() {
+    let f = arabic();
+    for disguised in ["شَرْمُوطَة", "شرمـــوطة"] {
+        assert!(
+            f.is_profane(disguised, Options::new()),
+            "{disguised} was missed"
+        );
+    }
+    assert_eq!(
+        f.censor("يا شرمـــوطة!", '*', Options::new()),
+        "يا *********!"
+    );
 }

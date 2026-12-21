@@ -5,6 +5,7 @@ export type WordList = string[];
 
 /** Canonical language codes. */
 export type LanguageCode =
+  | "ar"
   | "cs"
   | "da"
   | "de"

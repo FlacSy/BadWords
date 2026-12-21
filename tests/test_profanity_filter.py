@@ -22,7 +22,7 @@ class TestInit:
         """No language list loads every language."""
         p = ProfanityFilter()
         p.init()
-        assert len(p.loaded_languages()) == 25
+        assert len(p.loaded_languages()) == 26
         assert "en" in p.loaded_languages()
         assert "ru" in p.loaded_languages()
 
@@ -37,7 +37,7 @@ class TestInit:
         p = ProfanityFilter()
         p.init(languages=["en"])
         assert p.loaded_languages() == ["en"]
-        assert len(p.available_languages()) == 25
+        assert len(p.available_languages()) == 26
 
     def test_init_twice_widens_the_set(self) -> None:
         """A second init with more languages works.
