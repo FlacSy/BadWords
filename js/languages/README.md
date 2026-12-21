@@ -28,6 +28,7 @@ TypeScript declarations are included; each import is typed as `string[]`.
 
 | Code | Language | Entries |
 |------|----------|---------|
+| `ar` | Arabic | 26 |
 | `cs` | Czech | 217 |
 | `da` | Danish | 207 |
 | `de` | German | 248 |

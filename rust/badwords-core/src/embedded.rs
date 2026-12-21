@@ -1,7 +1,7 @@
 //! Resources compiled into the binary.
 //!
 //! Feature-sliced so that WebAssembly builds can take the two big languages
-//! (~82 KB) instead of all twenty-five (~250 KB):
+//! (~82 KB) instead of all twenty-six (~250 KB):
 //!
 //! - `embedded-data` - the normalization tables and the language registry
 //! - `embedded-words` - every shipped word list
@@ -24,8 +24,8 @@ macro_rules! word_lists {
 
 #[cfg(feature = "embedded-words")]
 word_lists![
-    "cs", "da", "de", "el", "en", "es", "es_419", "fi", "fr", "hu", "id", "it", "ja", "ko", "nl",
-    "no", "pl", "pt", "pt_br", "ro", "ru", "sv", "th", "tr", "uk",
+    "ar", "cs", "da", "de", "el", "en", "es", "es_419", "fi", "fr", "hu", "id", "it", "ja", "ko",
+    "nl", "no", "pl", "pt", "pt_br", "ro", "ru", "sv", "th", "tr", "uk",
 ];
 
 #[cfg(all(feature = "embedded-words-min", not(feature = "embedded-words")))]
