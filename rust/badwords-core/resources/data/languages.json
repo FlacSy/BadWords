@@ -1,6 +1,7 @@
 {
   "version": 1,
   "languages": {
+    "ar": { "name": "Arabic", "file": "ar.txt" },
     "cs": { "name": "Czech", "file": "cs.txt" },
     "da": { "name": "Danish", "file": "da.txt" },
     "de": { "name": "German", "file": "de.txt" },

@@ -17,7 +17,7 @@ pub struct TextProcessor {
     pub aggressive_normalize: bool,
     pub transliterate: bool,
     pub replace_homoglyphs: bool,
-    unicode_mappings: HashMap<char, char>,
+    unicode_mappings: HashMap<char, Option<char>>,
     homoglyph_map: HashMap<char, char>,
     cyrillic_to_latin: HashMap<char, String>,
     latin_to_cyrillic: HashMap<String, char>,
@@ -90,14 +90,15 @@ impl TextProcessor {
         Ok(())
     }
 
-    fn parse_unicode_mappings(content: &str) -> Result<HashMap<char, char>, Error> {
+    /// Each character's replacement; an empty one drops the character.
+    fn parse_unicode_mappings(content: &str) -> Result<HashMap<char, Option<char>>, Error> {
         let data: UnicodeMappingsFile = parse(content, "unicode_mappings.json")?;
 
         let mut mappings = HashMap::new();
         for category in data.categories.values() {
             for (k, v) in category {
-                if let (Some(from), Some(to)) = (k.chars().next(), v.chars().next()) {
-                    mappings.insert(from, to);
+                if let Some(from) = k.chars().next() {
+                    mappings.insert(from, v.chars().next());
                 }
             }
         }
@@ -143,7 +144,7 @@ impl TextProcessor {
         let filtered: String = text
             .to_lowercase()
             .chars()
-            .map(|c| *self.unicode_mappings.get(&c).unwrap_or(&c))
+            .filter_map(|c| self.unicode_mappings.get(&c).copied().unwrap_or(Some(c)))
             .filter(|c| c.is_alphanumeric() || c.is_whitespace() || (allow_underscore && *c == '_'))
             .collect();
         filtered.split_whitespace().collect::<Vec<_>>().join(" ")

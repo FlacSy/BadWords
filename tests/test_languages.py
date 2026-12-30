@@ -8,6 +8,7 @@ from badwords.exceptions import NotSupportedLanguage
 
 # Canonical codes, as shipped in resources/data/languages.json.
 LANGUAGES = [
+    "ar",
     "cs",
     "da",
     "de",

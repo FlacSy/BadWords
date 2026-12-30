@@ -7,7 +7,7 @@ High-performance profanity filter: the Rust core behind
 Detection is normalization plus dictionary lookup. Text is folded to a
 canonical form - NFKC, case, confusable characters, homoglyphs, latin/cyrillic
 transliteration - and looked up in a hash set, with optional fuzzy, phrase and
-substring matching on top. Word lists for 25 languages are compiled in.
+substring matching on top. Word lists for 26 languages are compiled in.
 
 ```toml
 [dependencies]
@@ -58,7 +58,7 @@ entry in one language occurring inside ordinary words of another.
 
 - `fs-resources` (default) - load word lists from a directory
 - `embedded-data` (default) - normalization tables and the language registry
-- `embedded-words` (default) - all 25 word lists, about 250 KB
+- `embedded-words` (default) - all 26 word lists, about 250 KB
 - `embedded-words-min` - English and Russian only, about 82 KB, for WebAssembly
 - `substring` - `MatchMode::Substring`, via `aho-corasick`
 

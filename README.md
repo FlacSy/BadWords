@@ -42,7 +42,7 @@ with multilingual support and evasion detection.**
 
 ## 📖 Description
 
-`BadWords` cleans up user-generated content. Unlike plain keyword matching it normalizes text first — NFKC, case folding, confusable characters, homoglyphs and cyrillic/latin transliteration — and then looks the result up in a dictionary of 20330 entries across 25 languages (16981 of them distinct), with optional fuzzy, phrase and substring matching on top.
+`BadWords` cleans up user-generated content. Unlike plain keyword matching it normalizes text first — NFKC, case folding, confusable characters, homoglyphs and cyrillic/latin transliteration — and then looks the result up in a dictionary of 20356 entries across 26 languages (17170 of them distinct), with optional fuzzy, phrase and substring matching on top.
 
 **Architecture:** the engine is Rust. Python gets it through PyO3 with the GIL released around every call, JavaScript through WebAssembly, and Rust projects can depend on the core directly. All three share one set of word lists and one language registry.
 
@@ -76,7 +76,7 @@ npm install badwords-wasm
 from badwords import ProfanityFilter
 
 p = ProfanityFilter()
-p.init(languages=["en", "ru"])   # or p.init() for all 25
+p.init(languages=["en", "ru"])   # or p.init() for all 26
 
 p.is_profane("hello world")      # False
 p.is_profane("sonofabitch")      # True
@@ -175,7 +175,7 @@ spellings nobody wrote down.
 
 ### What each detector costs
 
-Measured against 73302 clean words from `/usr/share/dict/american-english` with all 25 languages loaded. `cargo run --release -p badwords-core --bin fp_report --features substring` reproduces the table, and `tests/false_positives.rs` fails the build if the budgets regress.
+Measured against 73302 clean words from `/usr/share/dict/american-english` with all 26 languages loaded. `cargo run --release -p badwords-core --bin fp_report --features substring` reproduces the table, and `tests/false_positives.rs` fails the build if the budgets regress.
 
 | Mode | False positives | Rate |
 |---|---|---|
@@ -423,7 +423,7 @@ Requires Rust 1.88 (`ort`'s own minimum); `badwords-core` still builds on 1.78.
 
 ## 🌍 Supported Languages
 
-25 languages, keyed by ISO 639-1 where one exists. Entry counts as shipped:
+26 languages, keyed by ISO 639-1 where one exists. Entry counts as shipped:
 
 | Code | Language | Entries | Code | Language | Entries |
 |------|----------|---------|------|----------|---------|
@@ -439,7 +439,7 @@ Requires Rust 1.88 (`ort`'s own minimum); `badwords-core` still builds on 1.78.
 | `ko` | Korean | 341 | `fi` | Finnish | 303 |
 | `fr` | French | 295 | `ja` | Japanese | 290 |
 | `hu` | Hungarian | 286 | `pt` | Portuguese | 271 |
-| `de` | German | 248 | | | |
+| `de` | German | 248 | `ar` | Arabic | 26 |
 
 ```python
 p.available_languages()   # every language that could be loaded
@@ -589,7 +589,7 @@ filter.addWords(de);
 filter.addWords(uk);
 ```
 
-Available: `cs`, `da`, `de`, `el`, `en`, `es`, `es_419`, `fi`, `fr`, `hu`, `id`, `it`, `ja`, `ko`, `nl`, `no`, `pl`, `pt`, `pt_br`, `ro`, `ru`, `sv`, `th`, `tr`, `uk`, plus the pre-3.0 codes as aliases. See [@badwords/languages](https://www.npmjs.com/package/@badwords/languages).
+Available: `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `es_419`, `fi`, `fr`, `hu`, `id`, `it`, `ja`, `ko`, `nl`, `no`, `pl`, `pt`, `pt_br`, `ro`, `ru`, `sv`, `th`, `tr`, `uk`, plus the pre-3.0 codes as aliases. See [@badwords/languages](https://www.npmjs.com/package/@badwords/languages).
 
 ### Build from source
 

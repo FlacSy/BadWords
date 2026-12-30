@@ -17,6 +17,7 @@
     "languages"
   ],
   "exports": {
+    "./ar": "./lang/ar.json",
     "./cs": "./lang/cs.json",
     "./da": "./lang/da.json",
     "./de": "./lang/de.json",
